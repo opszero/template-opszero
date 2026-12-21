@@ -1,0 +1,28 @@
+name: Pentest
+
+# Strix AI security scan on every pull request.
+# Requires the STRIX_API_KEY repository secret; the scan is skipped without it.
+
+on:
+  pull_request:
+
+jobs:
+  strix-scan:
+    runs-on: ubuntu-latest
+    env:
+      LLM_API_KEY: ${{ secrets.STRIX_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+        if: env.LLM_API_KEY != ''
+        with:
+          fetch-depth: 0
+
+      - name: Install Strix
+        if: env.LLM_API_KEY != ''
+        run: curl -sSL https://strix.ai/install | bash
+
+      - name: Run Security Scan
+        if: env.LLM_API_KEY != ''
+        env:
+          STRIX_LLM: "system.ai.kimi-k3"
+        run: strix -n -t ./ --scan-mode quick
