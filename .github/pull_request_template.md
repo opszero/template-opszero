@@ -4,19 +4,17 @@ Closes # .
 
 Ensure the following tasks are completed.
 
-- [ ] Is dependencies added with `poetry add`?
+- [ ] Is dependencies added?
 - [ ] Is the README.md updated?
 - [ ] Are tests included?
   - [ ] Are the tests running?
 - [ ] Are the names of the files correct?
 - [ ] Add PR/Issue to opsZero Project and set to `Review` column
 
-# Reviewer Checklist
-
-- [ ] Go through https://docs.opszero.com/intro.html#pull-request-checklist
-
 # Business Checklist
 
-- [ ] Is the marketing landing page updated?
+- [ ] Has public changelog been updated?
+- [ ] Does status page account for the deploy?
+- [ ] Is the marketing updated?
 - [ ] Is the sales proposal updated?
-- [ ] Is the documentation updated
+- [ ] Is the documentation updated?
